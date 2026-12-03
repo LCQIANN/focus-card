@@ -62,12 +62,12 @@ h2 small{letter-spacing:.04em;font-weight:600;font-size:14px;color:#4B5170}
 .warn{color:#B45309}
 .print{position:fixed;right:18px;top:18px;border:0;border-radius:999px;background:#4338CA;color:#fff;font:inherit;font-size:14px;padding:8px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(67,56,202,.35)}
 .print:hover{background:#312E81}
-html.shot body{background:#fff}html.shot .stage{padding:0}html.shot .card{border-radius:0;box-shadow:none}html.shot .print,html.shot .qrbig{display:none}
+html.shot body{background:#fff}html.shot .stage{padding:0!important}html.shot .card{border-radius:0;box-shadow:none}html.shot .print,html.shot .qrbig{display:none}
 @page{size:A4;margin:0}
-@media print{body{background:#fff}.stage{padding:0;display:block}.card{zoom:1!important;border-radius:0;box-shadow:none;width:210mm;height:296.5mm}.print,.qrbig{display:none}}
+@media print{body{background:#fff}.stage{padding:0!important;display:block}.card{zoom:1!important;border-radius:0;box-shadow:none;width:210mm;height:296.5mm}.print,.qrbig{display:none}}
 </style>
 <style>
-.stage{padding:0 0 24px}.card{border-radius:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}.card{border-radius:0}
 #bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 12px;background:rgba(233,237,246,.94)}
 #bar button{border:0;border-radius:999px;background:#4338CA;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:10px 24px;cursor:pointer}
 #msg{font-size:14px;color:#3A4062}
@@ -143,7 +143,10 @@ var V={hello:name?'<span class="nm">'+esc(name)+'</span>，你是':'你是',lab:
 document.title='專注力成績卡'+(name?' · '+name:'');
 document.getElementById('root').innerHTML=D.stage.replace(/@@(\w+)@@/g,function(_,k){return V[k]==null?'':V[k]});
 var card=document.getElementById('card');
-function fit(){card.style.zoom=Math.min(1,window.innerWidth/794)}
+/* 縮到手機寬度: 用 transform 不用 zoom (iPhone 的 Safari 用 zoom 會把卡片裁掉); 外框設成縮小後的大小, 頁面才不會左右捲 */
+function fit(){var z=Math.min(1,document.documentElement.clientWidth/794),st=card.parentNode.style;
+  card.style.zoom='1';card.style.transformOrigin='0 0';card.style.transform='scale('+z+')';card.style.flex='none';
+  st.display='block';st.minHeight='0';st.padding='0';st.margin='0 auto';st.overflow='hidden';st.width=(794*z)+'px';st.height=(1123*z)+'px'}
 fit();window.addEventListener('resize',fit);
 
 /* 存成圖片: 把成績卡畫到畫布上再轉成 PNG。有些手機的瀏覽器不允許, 那就請使用者截圖 */
@@ -152,7 +155,7 @@ function fail(){msg.textContent='這支手機沒辦法直接存圖，請直接�
 document.getElementById('save').onclick=function(){
   msg.textContent='處理中…';
   try{
-    var c2=card.cloneNode(true);c2.style.zoom='1';c2.style.borderRadius='0';c2.style.boxShadow='none';
+    var c2=card.cloneNode(true);c2.style.zoom='1';c2.style.transform='none';c2.style.borderRadius='0';c2.style.boxShadow='none';
     var css=document.getElementById('css').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;');
     var body=new XMLSerializer().serializeToString(c2);
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123"><foreignObject x="0" y="0" width="794" height="1123">'+
