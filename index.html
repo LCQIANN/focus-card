@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>專注力成績卡</title>
+<style id="css">
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#E9EDF6;color:#1E2340;font-family:"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stage{min-height:100%;display:flex;justify-content:center;align-items:flex-start;padding:20px 0}
+.card{width:794px;height:1123px;flex:none;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(49,46,129,.22);display:flex;flex-direction:column}
+.top{flex:none;position:relative;background:linear-gradient(135deg,#312E81 0%,#4338CA 55%,#4F46E5 100%);color:#fff;padding:26px 48px 28px;overflow:hidden}
+.top:before{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(129,140,248,.55),rgba(129,140,248,0) 70%)}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#22D3EE,#818CF8,#F472B6)}
+.brand{position:relative;display:flex;justify-content:space-between;font-size:15px;letter-spacing:.24em;color:#EEF2FF}
+.brand b{font-weight:400;letter-spacing:.06em}
+.hero{position:relative;display:flex;align-items:center;gap:28px;margin-top:16px}
+.hero .l{flex:1;min-width:0}
+.who{font-size:21px;color:#EEF2FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:.04em;margin:2px 0 8px}
+.tdesc{font-size:19px;color:#fff}
+.ring{position:relative;width:186px;height:186px;flex:none}
+.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n b{font-size:66px;line-height:1;font-weight:800}
+.ring .n span{font-size:15px;color:#EEF2FF;margin-top:4px;letter-spacing:.1em}
+.chip{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 14px;font-size:16px;letter-spacing:.08em}
+.say .nk{color:#DB2777}
+.say .nm{color:#3730A3}
+.chip.nick{margin-left:8px;background:rgba(244,114,182,.22);border-color:rgba(244,114,182,.55)}
+.body{flex:1;padding:22px 48px 18px;display:flex;flex-direction:column;gap:16px}
+.say{font-size:20px;font-weight:700;line-height:1.5;color:#12152B}
+h2{font-size:16px;letter-spacing:.18em;color:#2B3050;font-weight:800;margin:0 0 7px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{letter-spacing:.04em;font-weight:600;font-size:14px;color:#4B5170}
+.chart svg{display:block;font-family:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{background:#F5F6FC;border-radius:18px;padding:12px 18px}
+.st .v{font-size:34px;font-weight:800;color:#3730A3;line-height:1.15;white-space:nowrap}
+.st .v small{font-size:17px;font-weight:700;margin-left:2px}
+.st .k{font-size:15.5px;font-weight:600;color:#3A4062}
+.bd{display:grid;gap:6px}
+.b{text-align:center}
+.b i{display:flex;width:62px;height:62px;border-radius:50%;margin:0 auto 6px;align-items:center;justify-content:center}
+.b svg{width:30px;height:30px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.b.on i{background:linear-gradient(135deg,#6366F1,#4338CA);box-shadow:0 6px 14px rgba(79,70,229,.35)}
+.b.on svg{stroke:#fff}
+.b.off i{border:2px dashed #AEB4CC}
+.b.off svg{stroke:#AEB4CC}
+.b .t{font-size:16.5px;font-weight:800;color:#12152B}
+.b .d{font-size:13px;font-weight:600;color:#3A4062;line-height:1.35}
+.b.off .t{color:#7A809C}.b.off .d{color:#7A809C}
+.tip{background:#FFF8EB;border-radius:18px;padding:13px 18px 13px 24px;position:relative;font-size:20px;font-weight:700;color:#12152B;display:flex;align-items:center;gap:14px}
+.tip .tx{flex:1;min-width:0}
+.tip .qr{flex:none;line-height:0;background:#fff;border-radius:10px;padding:3px}
+.tip .qr svg{display:block}
+.tip .qh{display:block;font-size:13.5px;font-weight:600;color:#9A3412;margin-top:5px}
+.card.hasqr .body{gap:11px}
+.qrbig{position:fixed;left:18px;top:18px;background:#fff;border-radius:20px;padding:16px 16px 12px;box-shadow:0 10px 30px rgba(49,46,129,.22);text-align:center;font-size:16px;font-weight:700;color:#312E81;line-height:1.4}
+.qrbig svg{display:block;margin:0 auto 8px}
+@media (max-width:1040px){.qrbig{display:none}}
+.tip:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:#F59E0B}
+.tip b{display:block;font-size:15px;letter-spacing:.2em;color:#9A3412;margin-bottom:2px}
+.foot{margin-top:auto;font-size:13px;color:#4B5170;line-height:1.5;border-top:1px solid #D9DCEA;padding-top:8px}
+.foot .lab{display:block;font-size:14px;font-weight:700;color:#2B3050;letter-spacing:.04em;margin-bottom:1px}
+.warn{color:#B45309}
+.print{position:fixed;right:18px;top:18px;border:0;border-radius:999px;background:#4338CA;color:#fff;font:inherit;font-size:14px;padding:8px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(67,56,202,.35)}
+.print:hover{background:#312E81}
+html.shot body{background:#fff}html.shot .stage{padding:0}html.shot .card{border-radius:0;box-shadow:none}html.shot .print,html.shot .qrbig{display:none}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.stage{padding:0;display:block}.card{zoom:1!important;border-radius:0;box-shadow:none;width:210mm;height:296.5mm}.print,.qrbig{display:none}}
+</style>
+<style>
+.stage{padding:0 0 24px}.card{border-radius:0}
+#bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 12px;background:rgba(233,237,246,.94)}
+#bar button{border:0;border-radius:999px;background:#4338CA;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:10px 24px;cursor:pointer}
+#msg{font-size:14px;color:#3A4062}
+.vmsg{padding:48px 24px;text-align:center;font-size:18px;color:#1E2340}
+@media print{#bar{display:none}}
+</style></head><body>
+<div id="bar"><button id="save">存成圖片</button><span id="msg"></span></div>
+<div id="root"></div>
+<script>
+(function(){
+var D={"ver":"2I4","ph":[" 分 "," 秒"," 分","分","秒"," ","%","閱讀","影片","放空","閉眼","專心","上課","分心","休息","國立陽明交通大學 腦科學研究所 郭博昭教授 906 實驗室","成績卡網址.txt","影像派","閱讀派","慢熱型","衝刺型","穩定型","波浪型","訊號不足","有圖有真相派","啃字派","慢慢開機型","先衝再說型","老僧入定型","雲霄飛車型","訊號迷路中","放鬆模式","追劇型學霸","文字看三行就恍神，影片一開整個人釘在椅子上。","字比劇好看星人","影片播到一半靈魂出竅，一看到字反而活過來。","起床氣引擎","前面還在開機，後面才想起來自己其實很厲害。","三分鐘熱度冠軍","開場像放煙火，後面像煙火放完的夜空。","無情的專注機器","從頭穩到尾，懷疑你是不是偷偷插了電。","腦內衝浪選手","浪來的時候誰都擋不住，浪走的時候你也跟著走了。","腦波隱形人","腦波儀找了半天，沒找到你。","超專注","很專注","普通專注","專注像海浪，一陣一陣地來","把事情切成小塊，浪頭一來就吞一塊，浪走了就先去裝水。","腦波儀今天跟你不太熟，訊號不夠、分數算不出來。不是你的問題，多半是電極沒有貼牢。","大部分時間你都黏在任務上，旁邊放鞭炮大概也叫不動你。","不過有幾段，周公好像來敲過門。","這次有好幾段像在夢周公。先去睡飽再來，咖啡只是跟明天借的。","成績卡:","這次可用的腦波太少，沒辦法判斷類型","請工作人員把前額的電極貼牢再測一次。這次不算，鍋是電極的。","重要的事別排第一個，先做兩分鐘簡單的，等腦袋開完機再上。","最重要的事請排第一個，趁腦袋還沒發現自己在上班。","從頭到尾起伏很小，專注很平穩","你穩成這樣，可以把專心時間再拉長，順便教教隔壁的。","整體很專心，只是腦袋偶爾會溜出去買杯飲料再回來。","想學新東西先找影片看，純文字就留給睡不著的晚上。","你適合安靜啃書。看影片記得做筆記，不然靈魂會先下班。","越到後面越專心（前半 "," → 後半 ","）","一開始最專心，後面慢慢鬆下來（前半 ","專心和放空各佔一半，腦袋今天只上半天班。","今天的你走佛系路線，腦袋正在放它自己的假。","的時候最誇張，整個人像被吸進去。","專注長跑","全程清醒","穩如泰山","全神貫注","巔峰時刻","收放自如","最長連續專注","專注的時間佔比","最專心的段落","你是","看影片時比讀文章更投入（"," 對 ","讀文章時比看影片更投入（","看影片","讀文章","專心作業","的時候是你最專心的一段。","連續滿 30 秒才算","瞌睡蟲今天請假","周公來敲過門","穩得像一尊雕像","今天有點坐不住","一段七成專注才算","衝上 85 分才算","一閉眼秒進放鬆","閉眼腦袋還加班","最高的一刻","你"," 沒被拐走","段 "," 在線"," 分，開外掛"],"lab":"國立陽明交通大學 腦科學研究所 郭博昭教授 906 實驗室","icons":["<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","<path d=\"M2.5 20 9.5 7l4 7.5 2.5-4L21.5 20z\"/>","<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/>","<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z\"/>","<path d=\"M2 12c2.4-4.5 4.9-4.5 7.3 0s4.9 4.5 7.3 0c1.4-2.6 3.2-3.4 5.4-1.2\"/>"],"stage":"<div class=\"stage\"><div class=\"card@@cls@@\" id=\"card\">\n<div class=\"top\">\n<div class=\"brand\"><span>專注力成績卡<\/span><b>@@when@@ · 共 @@dur@@<\/b><\/div>\n<div class=\"hero\"><div class=\"l\"><div class=\"type\">@@type@@<\/div><div class=\"tdesc\">@@tdesc@@<\/div><\/div>\n<div class=\"ring\"><svg viewBox=\"0 0 186 186\" width=\"186\" height=\"186\"><defs><linearGradient id=\"rg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#22D3EE\"/><stop offset=\"1\" stop-color=\"#F472B6\"/><\/linearGradient><\/defs>\n<circle cx=\"93\" cy=\"93\" r=\"80\" fill=\"none\" stroke=\"rgba(255,255,255,.16)\" stroke-width=\"13\"/>\n<circle cx=\"93\" cy=\"93\" r=\"80\" fill=\"none\" stroke=\"url(#rg)\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-dasharray=\"@@dash@@ 503\" transform=\"rotate(-90 93 93)\"/><\/svg>\n<div class=\"n\"><b>@@score@@<\/b><span>專注指數<\/span><\/div><\/div><\/div>\n<span class=\"chip\">@@grade@@<\/span><span class=\"chip nick\">@@nick@@<\/span>\n<\/div>\n<div class=\"body\">\n<div class=\"say\">@@hello@@<span class=\"nk\">「@@nick@@」<\/span><br>@@punch@@<br>@@say@@<\/div>\n<div class=\"chart\"><h2>專注曲線<small>越高越專心<\/small><\/h2>@@chart@@<\/div>\n<div class=\"stats\">@@stats@@<\/div>\n<div><h2>成就徽章<small>拿到 @@got@@ ／ @@nb@@<\/small><\/h2><div class=\"bd\" style=\"grid-template-columns:repeat(@@nb@@,1fr)\">@@badges@@<\/div><\/div>\n<div class=\"tip\"><div class=\"tx\"><b>小建議<\/b>@@tip@@@@qrhint@@<\/div>@@qr@@<\/div>\n<div class=\"foot\"><span class=\"lab\">@@lab@@<\/span>@@warn@@指數是跟你自己剛開始 @@base@@ 秒相比算出來的，不適合和別人比高低。這是體驗量測，不是醫療診斷。<\/div>\n<\/div><\/div><\/div>"};
+var A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',L='~$;@';
+function dec(s){var o='',lit='';
+  function fl(){if(lit){try{o+=decodeURIComponent(lit)}catch(e){o+=lit}lit=''}}
+  s=s||'';
+  for(var i=0;i<s.length;i++){var k=L.indexOf(s.charAt(i));
+    if(k>=0&&i+1<s.length){fl();var p=D.ph[k*64+A.indexOf(s.charAt(i+1))];o+=(p===undefined?'':p);i++}
+    else lit+=s.charAt(i)}
+  fl();return o}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[c]})}
+function num(s){return /^-?\d+$/.test(s||'')?s:''}
+function fx(x){return x.toFixed(1)}
+function show(m){document.getElementById('root').innerHTML='<p class="vmsg">'+m+'</p>';document.getElementById('bar').style.display='none'}
+/* 照 h3_card._chart_svg 寫的, 那邊改了這裡要一起改 */
+function chart(c,phs,h){var w=698,lo=+c[0],hi=+c[1],top=30,bot=h-6,s=[];
+  function X(f){return f*w}
+  function Y(v){v=Math.min(hi,Math.max(lo,v));return bot-(v-lo)/(hi-lo)*(bot-top)}
+  s.push('<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" xmlns="http://www.w3.org/2000/svg">'+
+    '<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F46E5" stop-opacity=".30"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></linearGradient>'+
+    '<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#6366F1"/><stop offset="1" stop-color="#F472B6"/></linearGradient></defs>');
+  if(!phs.length)s.push('<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="8" fill="#F5F6FC"/>');
+  for(var i=0;i<phs.length;i++){var p=phs[i].split(','),x0=X(+p[0]/999),x1=X(+p[1]/999),on=p[2]==='1',lab=dec(p[3]),m=num(p[4]);
+    if(!(x1-x0>=2))continue;
+    s.push('<rect x="'+fx(x0+1.5)+'" y="0" width="'+fx(x1-x0-3)+'" height="'+h+'" rx="8" fill="'+(on?'#EEF0FF':'#F3F4F8')+'"/>');
+    if(x1-x0>=66){s.push('<text x="'+fx(x0+10)+'" y="19" font-size="14.5" fill="'+(on?'#3730A3':'#4B5170')+'" font-weight="700">'+esc(lab)+'</text>');
+      if(m!=='')s.push('<text x="'+fx(x0+10+15.5*lab.length+4)+'" y="19" font-size="14.5" fill="#4B5170">'+m+'</text>')}}
+  var gl=[40,60,80];
+  for(i=0;i<3;i++)if(lo<gl[i]&&gl[i]<hi)s.push('<line x1="0" x2="'+w+'" y1="'+fx(Y(gl[i]))+'" y2="'+fx(Y(gl[i]))+'" stroke="#D9DDF0" stroke-width="1" stroke-dasharray="2 5"/>');
+  var ys=c[4]||'',n=ys.length;
+  if(n>=2){var f0=+c[2]/999,f1=+c[3]/999,pts=[];
+    for(i=0;i<n;i++){var q=A.indexOf(ys.charAt(i));if(q<0)q=0;pts.push([X(f0+(f1-f0)*i/(n-1)),Y(lo+q/63*(hi-lo))])}
+    /* QR 裡只有 n 個點, 直接連會有稜角: 每個點當控制點, 相鄰兩點的中點當端點, 連成圓滑的曲線 */
+    var line='M'+fx(pts[0][0])+' '+fx(pts[0][1]);
+    for(i=1;i<n-1;i++)line+='Q'+fx(pts[i][0])+' '+fx(pts[i][1])+' '+fx((pts[i][0]+pts[i+1][0])/2)+' '+fx((pts[i][1]+pts[i+1][1])/2);
+    line+='L'+fx(pts[n-1][0])+' '+fx(pts[n-1][1]);
+    s.push('<path d="'+line+'L'+fx(X(f1))+' '+bot+'L'+fx(X(f0))+' '+bot+'Z" fill="url(#ar)"/>');
+    s.push('<path d="'+line+'" fill="none" stroke="url(#ln)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>');
+    if(num(c[5])!==''&&num(c[6])!==''){var px=X(+c[5]/999),py=Y(+c[6]),an=px>w-125?'end':'start';
+      s.push('<circle cx="'+fx(px)+'" cy="'+fx(py)+'" r="9" fill="#F59E0B" opacity=".25"/><circle cx="'+fx(px)+'" cy="'+fx(py)+'" r="4.5" fill="#F59E0B" stroke="#fff" stroke-width="2"/>');
+      s.push('<text x="'+fx(an==='end'?px-12:px+12)+'" y="'+fx(py<top+14?Math.max(top+22,py+4):py-10)+'" font-size="14" fill="#9A3412" font-weight="700" text-anchor="'+an+'">最專心的一刻</text>')}}
+  else s.push('<text x="'+(w/2)+'" y="'+(h/2)+'" font-size="16" fill="#4B5170" text-anchor="middle">可用的資料太少，畫不出曲線</text>');
+  s.push('</svg>');return s.join('')}
+
+var raw=location.hash.replace(/^#/,'');
+if(!raw){show('請掃描成績卡上的 QR Code。');return}
+var f=raw.split('!');
+if(f[0]!=='1'||f.length<19||f[18]!==D.ver){show('這張成績卡和網頁的版本對不上，請工作人員更新網頁。');return}
+var name=dec(f[1]),w=num(f[2]),score=num(f[4]),sc=score===''?0:Math.max(0,Math.min(100,+score));
+var stats=f[14]?f[14].split('*'):[],bd=f[15]?f[15].split('*'):[],sh='',bh='',got=0,i,j;
+for(i=0;i<stats.length;i++){var p=stats[i].split(','),v='';
+  for(j=1;j<p.length;j++)v+=(j%2?'':'<small>')+esc(dec(p[j]))+(j%2?'':'</small>');
+  sh+='<div class="st"><div class="v">'+v+'</div><div class="k">'+esc(dec(p[0]))+'</div></div>'}
+for(i=0;i<bd.length;i++){var b=bd[i].split(','),ic=D.icons[+b[0].charAt(0)]||'',ok=b[0].charAt(1)==='1';if(ok)got++;
+  bh+='<div class="b '+(ok?'on':'off')+'"><i><svg viewBox="0 0 24 24">'+ic+'</svg></i><div class="t">'+esc(dec(b[1]))+'</div><div class="d">'+esc(dec(b[2]))+'</div></div>'}
+var warn=num(f[13]);
+var V={hello:name?'<span class="nm">'+esc(name)+'</span>，你是':'你是',lab:esc(D.lab),who:esc(name||'你'),
+  when:w.length===10?'20'+w.substr(0,2)+'-'+w.substr(2,2)+'-'+w.substr(4,2)+' '+w.substr(6,2)+':'+w.substr(8,2):'',
+  dur:esc(dec(f[3])),type:esc(dec(f[5])),nick:esc(dec(f[6])),punch:esc(dec(f[7])),tdesc:esc(dec(f[8])),grade:esc(dec(f[9])),
+  score:score===''?'--':score,dash:fx(sc/100*502.65),say:esc(dec(f[10])),tip:esc(dec(f[11])),base:num(f[12]),
+  warn:warn===''?'':'<span class="warn">這次訊號只有 '+warn+'% 可用，結果僅供參考。</span>',
+  stats:sh,badges:bh,nb:String(Math.max(1,bd.length)),got:String(got),chart:chart(f[16].split(','),f[17]?f[17].split('*'):[],172),
+  cls:'',qr:'',qrhint:'',qrbig:''};
+document.title='專注力成績卡'+(name?' · '+name:'');
+document.getElementById('root').innerHTML=D.stage.replace(/@@(\w+)@@/g,function(_,k){return V[k]==null?'':V[k]});
+var card=document.getElementById('card');
+function fit(){card.style.zoom=Math.min(1,window.innerWidth/794)}
+fit();window.addEventListener('resize',fit);
+
+/* 存成圖片: 把成績卡畫到畫布上再轉成 PNG。有些手機的瀏覽器不允許, 那就請使用者截圖 */
+var msg=document.getElementById('msg');
+function fail(){msg.textContent='這支手機沒辦法直接存圖，請直接截圖保存。'}
+document.getElementById('save').onclick=function(){
+  msg.textContent='處理中…';
+  try{
+    var c2=card.cloneNode(true);c2.style.zoom='1';c2.style.borderRadius='0';c2.style.boxShadow='none';
+    var css=document.getElementById('css').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    var body=new XMLSerializer().serializeToString(c2);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123"><foreignObject x="0" y="0" width="794" height="1123">'+
+      '<div xmlns="http://www.w3.org/1999/xhtml" style="width:794px;height:1123px;background:#fff;color:#1E2340;line-height:1.5;font-family:\'Microsoft JhengHei UI\',\'Microsoft JhengHei\',\'PingFang TC\',\'Noto Sans TC\',sans-serif"><style>'+css+'</style>'+body+'</div></foreignObject></svg>';
+    var img=new Image();
+    img.onerror=fail;
+    img.onload=function(){try{
+      var cv=document.createElement('canvas');cv.width=1588;cv.height=2246;cv.getContext('2d').drawImage(img,0,0,1588,2246);
+      cv.toBlob(function(blob){
+        if(!blob){fail();return}
+        var fn='專注力成績卡'+(name?'_'+name:'')+'.png',file=null;
+        try{file=new File([blob],fn,{type:'image/png'})}catch(e){}
+        if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:'專注力成績卡'}).then(function(){msg.textContent=''},function(){msg.textContent=''});return}
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
+        msg.textContent='已下載，請到「下載」或相簿裡找。';
+      },'image/png')}catch(e){fail()}};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }catch(e){fail()}};
+})();
+</script>
+</body></html>
